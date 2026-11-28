@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso Antropología Fundamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and clear
+   IDEA a deck of exam flashcards sorted by weekly tabs, like a ring-bound study block
+   PICTURE the question card itself, large, with its week tab and Canva link
+   COLOUR deep indigo band, white card, coral for errors, green for correct
+   TYPE Outfit display + Atkinson Hyperlegible text
+   LAYOUT top band with title, score and mode; tab row of weeks; card below; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f7,#101126);--band:light-dark(#2d2b74,#1b1a4a);--card:light-dark(#ffffff,#1d1f3c);--ink:light-dark(#17182e,#eceefe);--soft:light-dark(#5b5e7d,#a7abd0);--line:light-dark(#d9dcec,#34375e);--acc:light-dark(#4b47d6,#9d9bff);--ok:light-dark(#157a45,#5fd497);--okbg:light-dark(#e3f5ea,#163828);--bad:light-dark(#c2361c,#ff8a70);--badbg:light-dark(#fdeae5,#3d1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,textarea,select{font:inherit;color:inherit}
+.band{background:var(--band);color:#fff;padding:20px max(5vw,16px,env(safe-area-inset-left,0px)) 0}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:700 clamp(28px,6vw,42px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 16px;color:#d6d6ff;font-size:15px}
+.modes{display:flex;gap:6px}
+.modes button{flex:1;border:0;border-radius:12px 12px 0 0;padding:12px 10px;min-height:48px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{padding:16px max(5vw,16px) 48px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 12px;font-size:15px;color:var(--soft)}
+.bar b{color:var(--ink)}
+.meter{flex:1 1 160px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);box-shadow:0 2px 0 var(--line)}
+.tag{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:12px}
+.tag .wk{background:var(--acc);color:#fff;border-radius:8px;padding:3px 9px;font-weight:700}
+.tag a{color:var(--acc);font-weight:700}
+.q{font:500 clamp(20px,4.4vw,25px)/1.3 Outfit,system-ui,sans-serif;margin:0 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);background:transparent;border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible,.tabs button:focus-visible,.modes button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .l{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:16px}
+.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:5px solid var(--bad)}
+.fb h3{margin:0 0 4px;font:700 18px/1.3 Outfit,sans-serif}
+.fb p{margin:6px 0 0}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.grow{flex:1}
+textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
+.pts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.pts li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.pts li.hit{background:var(--okbg);border-color:var(--ok)}
+.pts li.miss{background:var(--badbg);border-color:var(--bad)}
+.pts .m{flex:none;font-weight:700;width:20px}
+.model{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px dashed var(--line)}
+.model h3{margin:0 0 6px;font:700 17px Outfit,sans-serif}
+.end{text-align:center}
+.end .big{font:700 clamp(44px,12vw,72px)/1 Outfit,sans-serif;margin:8px 0}
+.wk-res{display:grid;gap:6px;margin:16px 0;text-align:left}
+.wk-res div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Repaso Antropología</h1>
+<p class="sub">Fundamentos 2.0 · Duoc UC · Semanas 1 a 16</p>
+<div class="modes" role="group" aria-label="Tipo de pregunta">
+<button id="m-sel" aria-pressed="true">Selección simple</button>
+<button id="m-dev" aria-pressed="false">Desarrollo</button>
+</div>
+</div></header>
+<main><div class="wrap">
+<div class="tabs" id="tabs" role="group" aria-label="Filtrar por semana"></div>
+<div class="bar" id="bar"></div>
+<section class="card" id="card" aria-live="polite"></section>
+<p class="note">Preguntas creadas a partir de las PPT del curso. El link "Abrir PPT" lleva a la presentación en Canva; si no abre, pide acceso al profesor.</p>
+</div></main>
+<script>
+{
+const C="https://www.canva.com/design/";
+const W={
+"1":["S1","Identidad = Interioridad + Apariencia",C+"DAHRJfFzkLw/9yspJUzdTXXGl96DSDTSAw/edit"],
+"2":["S2","La búsqueda de sentido",C+"DAHRW3Zvocw/a5FrYrUfV4vp-Hia1IEBQg/edit"],
+"3":["S3","Unidad de cuerpo y espíritu",C+"DAHRh2zsuX4/F28aGBQBuw6nkT8samThFA/edit"],
+"4":["S4","Trascendencia: la apertura al otro",C+"DAHRngMk6VA/YXD6wuk0mBrL1gQxRNqIBA/edit"],
+"5":["S5","Atención e interioridad",C+"DAHR5e1NbVs/aTZmUL-VLrH87M9Qtn_zhg/edit"],
+"7":["S7","Amar: ¿sentir o decidir?",C+"DAHSjUKtbSs/2YwtHEzZO6Ft2SyL5gczYw/edit"],
+"8":["S8","El arte de construir relaciones reales",C+"DAHSpZAjBYI/-Mm8Dm7O2RRFZBwuOZxoPw/edit"],
+"9":["S9","¿Estar solo es estar aislado?",C+"DAHUtCVD89w/U1kZnXsiNfaEaGQGkifiHA/edit"],
+"10":["S10","Dolor humano: enfrentar el sufrimiento",C+"DAHU-3tB6Qc/4JgM8MaYomTuY18G18zHFw/edit"],
+"11":["S11","¿Necesito lo que compro?",C+"DAHVFHYwqNA/YpsP9k4zc6COFPCEUjBFHw/edit"],
+"13":["S13-14","¿Soy realmente libre?",C+"DAHVjXw3vF8/Z_rvVTS3beSckr3w9iJyhQ/edit"],
+"15":["S15-16","¿Hacia dónde voy?",C+"DAHVvEDE3Ms/h6k0u5hXUC7VDUmSIljN2g/edit"]
+};
+// [semana, diapositiva, pregunta, alternativas, índice correcto, explicación, notas por alternativa incorrecta]
+const MC=[
+["1",2,"Según el curso, ¿qué estudia la Antropología?",["Las culturas antiguas y sus costumbres","Al ser humano en cuanto ser humano","Las profesiones y roles que cumplimos","El funcionamiento del cerebro"],1,"La Antropología estudia lo que todos compartimos como personas, más allá de lo que hacemos (chef, programador, artista).",["Eso es parte de la antropología cultural, pero el curso la define desde el ser humano en cuanto tal.","","Justamente la PPT muestra profesiones distintas para decir que no estudia roles, sino a la persona.","Eso es neurociencia; además, en S3 se ve que la inteligencia no se reduce al cerebro."]],
+["1",9,"¿Cómo define la Semana 1 la identidad?",["Lo que muestro en redes sociales","Interioridad + apariencia","Solo la interioridad: la apariencia es falsa","Lo que los demás piensan de mí"],1,"Identidad = interioridad + apariencia. Ambas la conforman y la madurez está en integrarlas.",["Eso es solo la apariencia.","","La apariencia no es mala: es el puente para relacionarnos con los demás.","La opinión ajena no define la identidad; ella nace de la interioridad y se expresa en la apariencia."]],
+["1",4,"¿Cuál NO es uno de los tres ejemplos de lo intransferible de la interioridad?",["La muerte: nadie puede morir por mí","Mi historia: nadie vivió lo que yo viví","Mi proyecto de vida: nadie elige por mí","Mi reputación: nadie puede cuidarla por mí"],3,"Los tres ejemplos son la muerte, mi historia y mi proyecto de vida. La reputación depende de los demás, no es incompartible.",["Sí es uno de los tres ejemplos.","Sí es uno de los tres ejemplos.","Sí es uno de los tres ejemplos.",""]],
+["1",4,"¿Dónde nacen nuestros pensamientos, afectos y decisiones?",["En la apariencia","En la interioridad","En la sociedad","Solo en el cuerpo"],1,"La interioridad es la dimensión más íntima e incompartible, donde nacen pensamientos, afectos y decisiones.",["La apariencia es cómo nos mostramos, no donde nacen las decisiones.","","La sociedad influye, pero no es el origen íntimo de mis decisiones.","El cuerpo expresa la interioridad (S3), pero no se reduce a él."]],
+["1",10,"En la metáfora del libro, ¿qué representa la portada?",["La interioridad","La apariencia","La dignidad","El sentido de la vida"],1,"Una buena portada (apariencia) invita a leer, pero no reemplaza el contenido (interioridad).",["La interioridad es el contenido del libro.","","La dignidad se ve en S3, no en esta metáfora.","El sentido se ve en S2."]],
+["1",10,"¿Qué es \"la brecha\" según la Semana 1?",["La diferencia entre dos generaciones","La distancia entre interioridad y apariencia, que vuelve frágil la identidad","El tiempo que pasamos en redes","La diferencia entre cuerpo y espíritu"],1,"Mientras más distancia hay entre lo que soy y lo que muestro, más frágil es la identidad: más angustia, frustración y pérdida de sentido.",["No aparece en la PPT.","","Las redes son un ejemplo, pero la brecha es entre interioridad y apariencia.","En S3 cuerpo y espíritu forman una unidad, no una brecha."]],
+["2",4,"¿Qué es el sentido de la vida?",["Tener éxito económico","El propósito que da dirección a nuestra vida","Evitar todo sufrimiento","Hacer lo que la mayoría hace"],1,"El sentido es el propósito que da dirección a la vida: la finalidad de nuestras acciones y decisiones (la brújula).",["El dinero aparece como una opción posible, pero el sentido es el propósito que orienta.","","El dolor no se evita del todo; en S10 se aprende a integrarlo.","Eso sería funcionar o dejarse llevar (S5)."]],
+["2",3,"\"¿Qué huella quiero dejar?\" corresponde a:",["Autoconocimiento","Trascendencia","Atención","Templanza"],1,"La trascendencia es salir de uno mismo y la huella que dejo en otros.",["El autoconocimiento pregunta \"¿quién quiero llegar a ser?\".","","La atención es de S5.","La templanza es de S11."]],
+["2",3,"\"¿Quién quiero llegar a ser?\" corresponde a:",["Sentido","Autoconocimiento","Trascendencia","Dignidad"],1,"El autoconocimiento es descubrir quién soy y quién quiero llegar a ser.",["El sentido pregunta por la finalidad de mis acciones.","","La trascendencia pregunta por la huella que dejo.","La dignidad es el valor intrínseco de la persona (S3)."]],
+["2",8,"En la actividad \"Mi película\", el Acto III (\"¿cómo me gustaría que terminara esta historia?\") se relaciona con:",["Sentido","Autoconocimiento","Trascendencia","Interioridad"],2,"Acto I = autoconocimiento, Acto II = sentido, Acto III = trascendencia.",["El sentido es el Acto II (qué le da sentido a mi vida hoy).","El autoconocimiento es el Acto I (momentos que me hicieron quien soy).","","La interioridad no es uno de los tres actos."]],
+["2",6,"En la escena de Rocky con su hijo, ¿qué lupa corresponde a \"¿qué enseñanza quiere dejar Rocky en la vida de su hijo?\"",["Sentido","Autoconocimiento","Trascendencia","Libertad"],2,"Dejar una enseñanza o huella en otro es trascendencia.",["El sentido era \"¿qué lo motivará a seguir adelante?\".","El autoconocimiento era \"¿qué descubre de sí mismo?\".","","La libertad se ve en S13-14."]],
+["3",0,"¿Cuáles son las dos facultades del alma?",["Memoria e imaginación","Inteligencia y voluntad","Emoción y sentimiento","Instinto y razón"],1,"La espiritualidad se expresa en dos facultades: inteligencia y voluntad.",["No son las facultades vistas en clase.","","Emoción y sentimiento se ven en S7.","El instinto es parte de nuestra complejidad, no una facultad del alma."]],
+["3",0,"La inteligencia tiende a ___ y la voluntad a ___.",["amar el bien / conocer la verdad","conocer la verdad / amar el bien","sentir / decidir","recordar / imaginar"],1,"Inteligencia → conocer la verdad. Voluntad → amar el bien.",["Están al revés.","","Eso mezcla el tema de S7.","No corresponde."]],
+["3",0,"Que la dignidad sea \"intrínseca\" significa que:",["Se gana con esfuerzo y méritos","No depende de nada ni de nadie","La otorga el Estado o la ley","Depende de lo útil que sea la persona"],1,"La dignidad es intrínseca: no depende de nada ni de nadie. Por eso todos somos igualmente dignos.",["Si se ganara, no todos serían igual de dignos.","","La ley la reconoce, pero no la crea.","Justamente el ser humano \"no es útil\": es un fin en sí mismo."]],
+["3",0,"\"El ser humano es un fin en sí mismo, no un medio\" corresponde al rasgo de la dignidad llamado:",["No es útil","Situada","Reciprocidad","Renuncia"],0,"Los cuatro rasgos son: valor (no tiene precio), no es útil (fin en sí mismo), espiritualidad (conocer y elegir) e intrínseca.",["","\"Situada\" es una característica de la libertad (S13-14).","La reciprocidad es una característica del amor (S7).","La renuncia es una característica de la libertad (S13-14)."]],
+["3",0,"¿Qué afirma el curso sobre el cuerpo humano?",["Es una cárcel del alma","Sin cuerpo no hay ser humano, y manifiesta la interioridad a través de sus obras","Es lo único real del ser humano","No tiene relación con la dignidad"],1,"El ser humano es unidad de cuerpo y espíritu: el cuerpo tiene dignidad y expresa la interioridad.",["Esa visión separa cuerpo y alma; el curso habla de unidad.","","Eso olvida la dimensión espiritual.","La PPT habla precisamente de la dignidad del cuerpo humano."]],
+["3",0,"El ejemplo del cerebro humano vs el del delfín busca mostrar que:",["Los delfines son más inteligentes","La inteligencia no se reduce al cerebro","Un cerebro más grande da más dignidad","No hay diferencias entre ambos"],1,"La pregunta de clase era si se puede identificar simplemente cerebro con inteligencia: la respuesta es no.",["No es la conclusión de la clase.","","La dignidad no depende del cerebro: es intrínseca.","Sí hay diferencias: la inteligencia humana es espiritual."]],
+["4",0,"La palabra trascendencia viene del latín trans-scandere, que significa:",["Cruzar el mar","Trepar o escalar más allá","Mirar hacia adentro","Unir dos cosas"],1,"Trans-scandere = trepar o escalar más allá: salir de uno mismo.",["No es la etimología vista.","","Mirar hacia adentro se parece más a la interioridad.","No es la etimología vista."]],
+["4",0,"¿Qué significa que el ser humano esté abierto a otros?",["Que comparte todo en redes sociales","La capacidad de salir de uno mismo e ir al encuentro de otras personas","Que acepta cualquier opinión sin pensar","Que no necesita intimidad"],1,"La apertura al otro es la capacidad de salir de uno mismo e ir al encuentro de los demás.",["Eso es apariencia, no apertura.","","La apertura no es falta de criterio.","La interioridad sigue siendo necesaria (S1)."]],
+["4",0,"\"Indigencia natural durante el ciclo vital\" explica:",["Por qué necesitamos vivir con otros","Por qué compramos cosas","Por qué existe el dolor","Qué es la atención"],0,"Dependemos de otros al nacer, al enfermar y al envejecer. Por eso necesitamos vivir con otros.",["","El consumo es tema de S11.","El dolor es tema de S10.","La atención es tema de S5."]],
+["4",0,"\"Nadie construye su identidad en soledad\" corresponde al plano de la trascendencia llamado:",["Identidad","Relación","Sentido","Libertad"],0,"Los tres planos son identidad (nadie la construye solo), relación (valoramos más relaciones que cosas) y sentido (buscarlo nos hace salir de nosotros).",["","Relación es \"valoramos más las relaciones que las cosas\".","Sentido es \"la búsqueda de sentido nos hace salir de nosotros\".","La libertad no es uno de estos planos."]],
+["4",0,"¿Cuál NO es una razón por la que estamos inclinados a abrirnos a otros?",["Filiación natural","Origen social","Apertura a conocer y amar","El deseo de tener más seguidores"],3,"Las razones son filiación natural, origen social, apertura a conocer y amar, y que con otros aprendemos a humanizarnos.",["Sí es una razón.","Sí es una razón.","Sí es una razón.",""]],
+["5",7,"¿Qué es la atención (ad-tendere)?",["Hacer muchas cosas a la vez","Enfocar nuestras fuerzas en algo de manera reflexiva","Reaccionar rápido a los estímulos","Mirar el celular con frecuencia"],1,"Atención = enfocar nuestras fuerzas en algo de manera reflexiva. Lo opuesto es funcionar.",["Hacer muchas cosas sin reflexión es más bien funcionar.","","Reaccionar sin pensar es la existencia reactiva (S9).","Eso es justamente lo que dispersa la atención."]],
+["5",8,"¿Cuál de estas acciones pertenece a FUNCIONAR?",["Habitar la vida","Elegir cómo actuar","Pasar por la vida","Comprender"],2,"Funcionar: hacer lo que toca, dejarse llevar, ejecutar, pasar por la vida.",["Habitar la vida es vivir atentamente.","Elegir cómo actuar es vivir atentamente.","","Comprender es vivir atentamente."]],
+["5",8,"¿Cuál de estas acciones pertenece a VIVIR ATENTAMENTE?",["Ejecutar","Dejarse llevar","Hacer lo que toca","Disfrutar lo que hago"],3,"Vivir atentamente: disfrutar lo que hago, elegir cómo actuar, comprender, habitar la vida.",["Ejecutar es funcionar.","Dejarse llevar es funcionar.","Hacer lo que toca es funcionar.",""]],
+["5",4,"El \"Desafío\" de la Semana 5 preguntaba:",["¿Cuántos amigos tienes?","¿Cuánto tiempo puedes estar contigo mismo sin mirar una pantalla?","¿Qué compraste esta semana?","¿Qué foto subirías a Instagram?"],1,"Busca notar qué aparece en nosotros cuando desaparecen los estímulos: es fácil o difícil estar con uno mismo.",["No corresponde.","","Eso es de S11.","Eso es de S1."]],
+["7",0,"Según la Semana 7, el amor:",["Es solo una emoción pasajera","Implica emociones, pero no se reduce a ellas: es libre, estable y permanente","No tiene relación con las emociones","Depende solo del cuerpo"],1,"El amor implica emociones (cuerpo), pero es una acción libre del espíritu, estable y permanente.",["La emoción es variable; el amor es estable.","","El amor sí implica emociones; solo que no se reduce a ellas.","El amor involucra cuerpo y espíritu."]],
+["7",0,"\"No existe la indiferencia\" quiere decir que:",["Todo nos da lo mismo","Los objetos de la realidad despiertan tendencias en nosotros","Hay que amar a todos por igual","Las emociones no importan"],1,"La realidad siempre nos mueve: los objetos despiertan tendencias (atracción o rechazo).",["Es lo contrario.","","No es lo que plantea la PPT.","Las emociones son parte de nuestra respuesta a la realidad."]],
+["7",0,"\"Nadie ama lo que no conoce\" significa que:",["El amor necesita conocer al otro y reconocer su bien","Solo se ama a la familia","Conocer mucho elimina el amor","Hay que conocer a mucha gente"],0,"El amor surge ante la presencia de algo bueno, y para eso hay que conocerlo. Se une a la inteligencia (S3).",["","No es lo que plantea la PPT.","Es lo contrario.","No es lo que plantea la PPT."]],
+["7",0,"\"Salgo de mi egocentrismo y busco el bien del otro\" es la característica del amor llamada:",["Identificación","Donación","Reciprocidad","Sacrificio"],1,"Donación: salir de uno mismo para buscar el bien del otro.",["Identificación es reconocer al otro como un igual.","","Reciprocidad es la correspondencia entre ambos.","Sacrificio es estar dispuesto a actos heroicos, incluso dar la vida."]],
+["7",0,"\"Lealtad y fidelidad: una promesa tácita de estar en las buenas y en las malas\" es:",["Reciprocidad","Compromiso","Identificación","Donación"],1,"Compromiso: el amor implica lealtad y fidelidad.",["Reciprocidad es la correspondencia.","","Identificación es reconocer al otro como igual.","Donación es buscar el bien del otro."]],
+["7",0,"\"Reconozco a la persona amada como un igual: compartimos la misma naturaleza\" es:",["Identificación","Sacrificio","Compromiso","Reciprocidad"],0,"Identificación: la persona amada está al mismo nivel de mi ser.",["","Sacrificio es dar incluso la vida.","Compromiso es lealtad y fidelidad.","Reciprocidad es la correspondencia."]],
+["8",6,"\"El afecto está basado en el beneficio o uso que se puede hacer del otro\" es el amor:",["De amistad","Por deleite","Por utilidad","Por compromiso"],2,"Tres tipos: por utilidad (beneficio), por deleite (placer) y de amistad (el bien del otro en sí mismo).",["El amor de amistad quiere el bien del otro como fin.","El amor por deleite busca el placer que el otro me causa.","","No es uno de los tres tipos."]],
+["8",6,"\"Quiero el bien del otro como un bien en sí mismo, no como medio\" es el amor:",["De amistad","Por utilidad","Por deleite","Romántico"],0,"El amor de amistad ama al otro por quien es.",["","Utilidad usa al otro como medio para un beneficio.","Deleite quiere al otro solo porque me causa placer.","No es uno de los tres tipos vistos."]],
+["8",9,"\"Vínculos desechables: la relación se descarta cuando el otro deja de ser útil\" pertenece a:",["La lógica del reconocimiento","La lógica del uso","El amor de amistad","La soledad fecunda"],1,"La lógica del uso (utilitarismo y hedonismo) trata al otro como medio o herramienta.",["El reconocimiento mantiene el vínculo ante el esfuerzo.","","El amor de amistad corresponde a la lógica del reconocimiento.","La soledad es tema de S9."]],
+["8",9,"\"Decisión activa de descentramiento: salir del propio centro para mirar al otro entero\" pertenece a:",["La lógica del uso","La lógica del reconocimiento","El amor por deleite","La existencia reactiva"],1,"La lógica del reconocimiento valida el valor intrínseco del otro y requiere una decisión activa.",["En la lógica del uso no me detengo a mirar al otro como persona.","","El deleite se centra en mi placer.","La existencia reactiva es de S9."]],
+["8",9,"Según la PPT, en la lógica del uso:",["Siempre hay mala intención","Puede no haber mala intención: simplemente no me detengo a ver al otro como persona","Se valora al otro por quien es","El vínculo resiste las dificultades"],1,"La PPT dice que puede haber \"ausencia de mala intención deliberada\": se opera sin ver al otro como persona.",["La PPT aclara que no siempre hay mala intención.","","Eso es la lógica del reconocimiento.","Eso es la lógica del reconocimiento."]],
+["9",4,"¿Qué es la \"existencia reactiva\"?",["Vivir con mucha energía","La dificultad para entrar en la propia interioridad por la sobreestimulación","Reaccionar con violencia","Estar siempre solo"],1,"Celular, series, redes y videojuegos nos sobreestimulan y nos cuesta entrar en nosotros mismos.",["No es lo que define la PPT.","","No se refiere a violencia.","Se puede estar acompañado y vivir de forma reactiva."]],
+["9",9,"La frase de Milo J \"mi confort es la soledad\" es un ejemplo de:",["Soledad fecunda","Soledad de aislamiento","Amor de amistad","Libertad auténtica"],1,"Soledad de aislamiento: \"me refugio en la soledad para evitar el dolor\". Me cierra y me empobrece.",["La soledad fecunda me encuentra conmigo y me enriquece.","","No corresponde a S8.","No corresponde a S13-14."]],
+["9",9,"La soledad fecunda es aquella en que:",["La soledad me cierra","La soledad me encuentra: escucho lo que siento y pienso","Me alejo de los demás para no sufrir","Siento un vacío que no se llena"],1,"Soledad fecunda: me encuentro conmigo, encuentro sentido en lo cotidiano, disfruto mi compañía, me conecto y me enriquece.",["Eso es la soledad de aislamiento.","","Eso es la soledad de aislamiento.","Eso es la soledad de aislamiento."]],
+["9",8,"Hirayama (Perfect Days) representa:",["Soledad de aislamiento","Soledad fecunda, aunque no significa estar siempre bien","Existencia reactiva","Amor por utilidad"],1,"Hirayama encuentra belleza en lo simple estando solo. La clase preguntaba si eso significa estar siempre bien: no necesariamente.",["Él no se cierra; habita su soledad.","","Él vive con poca sobreestimulación.","No corresponde a S8."]],
+["10",4,"Desde la filosofía, ¿por qué existe el dolor?",["Porque somos débiles","No hay explicación: está asociado al misterio","Porque es un castigo merecido","Porque así lo decide la sociedad"],1,"La PPT dice que no hay explicación (al menos desde la filosofía) y que está unido al amor: si no amásemos, no sufriríamos.",["No es lo que plantea la PPT.","","La PPT no lo plantea como castigo merecido.","No es lo que plantea la PPT."]],
+["10",4,"\"Si no amásemos, no sufriríamos\" quiere decir que el dolor está:",["Unido al amor","Unido al consumo","Unido a la apariencia","Unido al instinto"],0,"Sufrimos por lo que amamos: perder algo que no amamos no duele.",["","No corresponde.","No corresponde.","No corresponde."]],
+["10",7,"Abandono, traición, injusticia y abuso son ejemplos de:",["Dolor de la fragilidad","Dolor causado por el mal del otro","Soledad de aislamiento","Libertad situada"],1,"Ese dolor surge de decisiones libres de otras personas: hay un responsable y no es nuestra culpa.",["La fragilidad incluye pérdida, enfermedad, muerte, límites y frustración.","","No corresponde a S9.","No corresponde a S13-14."]],
+["10",7,"Pérdida, enfermedad, muerte, límites y frustración son ejemplos de:",["Dolor de la fragilidad","Dolor causado por el mal del otro","Libertad aparente","Lógica del uso"],0,"El dolor de la fragilidad surge de nuestra condición humana vulnerable; no depende de la voluntad de otro.",["","Ese tipo tiene un responsable externo (traición, abuso...).","No corresponde.","No corresponde."]],
+["10",10,"\"Me quedo atrapado, me identifico con la herida: esto me define\" es la manera de relacionarse con el dolor llamada:",["Negar","Instalarse","Integrar","Aprender"],1,"Las tres maneras: negar (\"no pasó nada\"), instalarse (\"esto me define\") e integrar (\"esto me pasó\").",["Negar es evitar, minimizar, distraerse.","","Integrar es elaborar y darle un lugar.","\"Aprender\" es la actitud ante el error (S15-16)."]],
+["10",10,"\"Lo elaboro, le doy un lugar, aprendo de lo vivido: esto me pasó\" es:",["Negar","Instalarse","Integrar","Funcionar"],2,"Integrar: el dolor no siempre es un enemigo; necesita ser reconocido, atravesado y comprendido.",["Negar es \"no pasó nada\".","Instalarse es \"esto me define\".","","Funcionar es de S5."]],
+["10",9,"En Intensamente, ¿qué descubre Riley al permitir que aparezca la tristeza?",["Que la tristeza siempre hay que evitarla","Que una emoción dolorosa puede cumplir una función en nuestra vida","Que la alegría no sirve","Que es mejor no sentir nada"],1,"Evitar permanentemente la tristeza es negar; dejarla aparecer permite integrarla.",["Es lo contrario de lo que muestra la escena.","","No es la conclusión.","Eso sería negar el dolor."]],
+["11",6,"¿Cuál es el principio central de la Semana 11?",["Comprar es siempre malo","Las cosas deben estar al servicio de la persona, no la persona al servicio de las cosas","Hay que ahorrar todo el dinero","Las cosas nos definen"],1,"Las cosas pueden usarse, disfrutarse y compartirse, sin determinar mi valor.",["La clase no condena comprar; pregunta qué buscamos al hacerlo.","","No es el foco de la clase.","Eso es estar al servicio de las cosas."]],
+["11",6,"\"Dependo de ellas, necesito tenerlas, me definen\" describe:",["Las cosas a mi servicio","Estar al servicio de las cosas","La templanza","El amor de amistad"],1,"Cuando las cosas determinan cómo me veo, estoy a su servicio.",["Ahí las uso, disfruto y comparto sin que definan mi valor.","","La templanza es la virtud que modera esto.","No corresponde."]],
+["11",7,"¿Qué virtud modera mi inclinación al placer de corto plazo?",["Fortaleza","Templanza","Prudencia","Justicia"],1,"La templanza lleva a un consumo con sentido, a más libertad y a una vida más plena.",["No es la vista en clase.","","No es la vista en clase.","No es la vista en clase."]],
+["11",7,"Según la PPT, ¿qué podemos estar comprando realmente además de lo que necesitamos?",["Solo comodidad","Placer, reconocimiento, pertenencia, ansiedad, aburrimiento o identidad","Nada más que el objeto","Únicamente status"],1,"Las ocho motivaciones: necesidad, comodidad, placer, reconocimiento, pertenencia, ansiedad, aburrimiento e identidad.",["Es solo una de varias.","","La clase muestra que detrás de una compra hay emociones e intenciones.","Es parecido a reconocimiento, pero hay más."]],
+["13",6,"¿Cómo define el curso la libertad?",["Hacer lo que quiero cuando quiero","Capacidad de la razón y la voluntad para elegir entre bienes y ejecutar acciones deliberadas","Poder elegir el mal","No tener ningún límite"],1,"Libertad = razón + voluntad que eligen entre muchos bienes y luego ejecutan acciones deliberadas.",["Eso es libertad aparente o espontaneidad.","","La elección del mal nos hace esclavos.","La libertad es situada: tiene límites."]],
+["13",6,"¿Qué NO es la libertad según la PPT?",["Autodeterminación","Espontaneidad","Responsabilidad","Elegir entre bienes"],1,"La libertad no es espontaneidad ni se reduce a poder elegir el mal.",["Es una característica de la libertad.","","Es una característica de la libertad.","Es parte de su definición."]],
+["13",7,"\"Cuando elegimos, nos elegimos a nosotros mismos: uno es lo que quiere ser\" es:",["Autodeterminación","Responsabilidad","Renuncia","Situada"],0,"Las cuatro características: autodeterminación, responsabilidad, renuncia y situada.",["","Responsabilidad es que todo acto libre es imputable y tiene consecuencias.","Renuncia es comprometerse con lo elegido dejando otras posibilidades.","Situada es que la libertad no es absoluta."]],
+["13",7,"\"Todo acto libre es imputable: nuestras acciones tienen consecuencias para nosotros y para otros\" es:",["Autodeterminación","Responsabilidad","Renuncia","Situada"],1,"Responsabilidad: ser libre es hacerse cargo.",["Autodeterminación es elegirse a uno mismo.","","Renuncia es comprometerse con lo elegido.","Situada es tener límites."]],
+["13",7,"\"Compromiso con lo elegido, luego de abandonar el resto de las posibilidades\" es:",["Situada","Responsabilidad","Renuncia","Autodeterminación"],2,"Elegir algo implica renunciar a lo demás.",["Situada es tener límites.","Responsabilidad es hacerse cargo de las consecuencias.","","Autodeterminación es elegirse a uno mismo."]],
+["13",7,"\"Nuestra libertad no es absoluta: está limitada por nuestra naturaleza y por límites físicos o morales\" es:",["Situada","Renuncia","Autodeterminación","Responsabilidad"],0,"La libertad es situada: elegimos dentro de circunstancias.",["","Renuncia es comprometerse con lo elegido.","Autodeterminación es elegirse a uno mismo.","Responsabilidad es hacerse cargo."]],
+["13",8,"\"Me detengo, tomo distancia, oriento mi voluntad\" describe:",["Libertad aparente","Libertad auténtica","Existencia reactiva","Funcionar"],1,"La libertad auténtica me hace más persona; la aparente parece libertad pero me condiciona (hago lo que quiero, reacciono, sigo el impulso).",["La aparente es reaccionar y seguir el impulso.","","Eso es lo contrario de detenerse.","Funcionar es dejarse llevar."]],
+["13",9,"¿Qué muestra el caso de Rubin \"Huracán\" Carter?",["Que en la cárcel no hay libertad posible","Que el encierro no le impidió ejercer su libertad","Que la libertad es hacer lo que uno quiere","Que hay que aceptar la injusticia"],1,"Nunca dejó de luchar por su inocencia y estudió en lugar de distraerse: libertad situada pero auténtica.",["Es justo lo contrario.","","No es el punto del caso.","Él luchó por su inocencia."]],
+["13",6,"¿Por qué elegir el mal no es \"más libertad\"?",["Porque es ilegal","Porque la elección del mal nos hace esclavos","Porque nadie lo ve","Porque es más difícil"],1,"La PPT dice que la libertad no se reduce a poder elegir el mal: elegirlo nos esclaviza.",["El argumento de la clase es antropológico, no legal.","","No es el argumento.","No es el argumento."]],
+["15",6,"\"Soy un fracaso, me quedo en la culpa, el error me define\" es la actitud ante el error llamada:",["Negar","Instalarme","Aprender","Integrar"],1,"Tres actitudes: negar (evito mirar de frente), instalarme (me quedo en el error) y aprender (convierto el error en oportunidad).",["Negar es \"lo siento, soy así\" y buscar culpables.","","Aprender es \"esto me puede enseñar algo\".","Integrar es la manera sana ante el dolor (S10)."]],
+["15",6,"\"Lo siento: soy así. Busco culpables. No pienso cambiar\" es:",["Negar","Instalarme","Aprender","Renunciar"],0,"Negar es evitar mirar el error de frente.",["","Instalarme es \"soy un fracaso\".","Aprender es asumir y transformarse.","Renuncia es de la libertad (S13-14)."]],
+["15",6,"\"Esto me puede enseñar algo. Asumo. Me transforma\" es:",["Negar","Instalarme","Aprender","Funcionar"],2,"El error puede ser la ocasión de transformarme en mi mejor versión.",["Negar es evitar.","Instalarme es quedarme en el error.","","Funcionar es de S5."]],
+["15",6,"¿Qué tienen en común las Semanas 10 (dolor) y 15-16 (error)?",["Nada","Las tres respuestas: negar, instalarse e integrar/aprender","Que ambas hablan de consumo","Que ambas hablan de amistad"],1,"Ante el dolor y ante el error podemos negar, instalarnos o integrar/aprender. La salida sana es darle un lugar sin que me defina.",["Sí tienen una estructura común.","","No corresponde.","No corresponde."]]
+];
+// [semana, diapositiva, pregunta, respuesta modelo, puntos clave [texto, [palabras que lo detectan]]]
+const DV=[
+["1",10,"Explica qué es la identidad y por qué una brecha grande entre interioridad y apariencia la debilita. Usa la metáfora del libro.","La identidad se construye integrando la interioridad (donde nacen pensamientos, afectos y decisiones) y la apariencia (cómo me muestro, el puente para relacionarme). Como un libro, la portada invita a leer pero no reemplaza el contenido. Cuando lo que muestro se aleja de lo que soy, aparece la brecha: la identidad se vuelve frágil y surgen angustia, frustración y pérdida de sentido. La madurez es que la apariencia refleje cada vez más fielmente la interioridad.",[["Identidad = interioridad + apariencia",["interioridad","apariencia"]],["La interioridad es donde nacen pensamientos, afectos y decisiones",["pensamiento","afecto","decision","intim"]],["La apariencia es un puente para relacionarnos (no es mala)",["puente","relacion","herramienta"]],["Metáfora: portada (apariencia) vs contenido (interioridad)",["portada","contenido","libro"]],["La brecha genera fragilidad, angustia o pérdida de sentido",["brecha","fragil","angustia","frustra","distancia"]]]],
+["2",8,"Explica la relación entre sentido, autoconocimiento y trascendencia. Ilústralo con la escena de Rocky o con tu propia vida.","El sentido es el propósito que da dirección a la vida. Para encontrarlo necesito autoconocimiento: saber quién soy y quién quiero llegar a ser. Y el sentido me lleva a la trascendencia: salir de mí y dejar una huella en otros. Rocky, en el diálogo con su hijo, descubre cosas de sí mismo (autoconocimiento), encuentra motivos para seguir (sentido) y quiere dejarle una enseñanza (trascendencia).",[["Sentido = propósito que da dirección",["proposito","direccion","finalidad","para que"]],["Autoconocimiento = quién soy / quién quiero ser",["quien soy","quien quiero","conocer","descubr"]],["Trascendencia = salir de mí / dejar huella",["huella","trascend","salir de","dejar","otros"]],["Usa un ejemplo (Rocky o personal)",["rocky","hijo","ejemplo","mi vida","yo "]]]],
+["3",0,"¿Qué significa que el ser humano sea una unidad de cuerpo y espíritu?","Significa que no somos solo materia ni solo espíritu. Sin cuerpo no existe ser humano, y el cuerpo tiene dignidad porque manifiesta la interioridad a través de sus obras. La dimensión espiritual se expresa en dos facultades: la inteligencia, que busca conocer la verdad, y la voluntad, que busca amar el bien. Por eso el ser humano es complejo: une racionalidad e irracionalidad, libertad e instinto.",[["Sin cuerpo no hay ser humano / dignidad del cuerpo",["cuerpo"]],["El cuerpo manifiesta la interioridad en sus obras",["manifiesta","obras","expresa"]],["Inteligencia → conocer la verdad",["inteligencia","verdad"]],["Voluntad → amar el bien",["voluntad","bien"]],["Complejidad: razón/instinto, libertad/instinto",["instinto","racional","complej"]]]],
+["3",0,"¿Todos los seres humanos son igualmente dignos? Fundamenta con los rasgos de la dignidad.","Sí. La dignidad es reconocer que la persona tiene un valor en sí misma. Tiene valor y no precio; no es útil porque es un fin en sí mismo y no un medio; se funda en la espiritualidad, su capacidad de conocer y elegir; y es intrínseca, porque no depende de nada ni de nadie. Como no depende de lo que alguien hace, tiene o produce, todos somos igualmente dignos.",[["Valor: no tiene precio",["precio","valor"]],["Fin en sí mismo, no un medio",["fin en si","medio","no es util","util"]],["Espiritualidad: conocer y elegir",["espiritual","conocer","elegir"]],["Intrínseca: no depende de nada ni de nadie",["intrinseca","no depende"]]]],
+["4",0,"¿Por qué necesitamos de los demás para llegar a ser quienes somos?","Porque la trascendencia (trans-scandere, ir más allá) es constitutiva del ser humano. Vivimos en indigencia natural a lo largo del ciclo vital, somos afectivos y creamos vínculos (familia, patria, amigos), y con otros aprendemos a humanizarnos. Nadie construye su identidad en soledad, valoramos más las relaciones que las cosas, y la búsqueda de sentido nos hace salir de nosotros.",[["Trascendencia como dimensión constitutiva / salir de uno mismo",["trascend","salir de","constitut"]],["Indigencia natural / dependencia",["indigencia","dependemos","necesit"]],["Vínculos: familia, patria, amigos",["vinculo","familia","amigo","patria","afectiv"]],["Nadie construye su identidad en soledad",["identidad","soledad"]],["Aprendemos a humanizarnos",["humaniz"]]]],
+["5",8,"Explica la diferencia entre funcionar y vivir atentamente y da un ejemplo de tu vida para cada uno.","La atención (ad-tendere) es enfocar nuestras fuerzas en algo de manera reflexiva. Funcionar es actuar sin ese ejercicio reflexivo: hacer lo que toca, dejarse llevar, ejecutar, pasar por la vida. Vivir atentamente es disfrutar lo que hago, elegir cómo actuar, comprender y habitar la vida. Ejemplo: atender clientes en piloto automático es funcionar; escuchar de verdad a la persona es vivir atentamente.",[["Atención = enfocar fuerzas de manera reflexiva",["atencion","reflexiv","enfoc"]],["Funcionar: dejarse llevar, ejecutar, pasar por la vida",["funcionar","dejarse llevar","ejecutar","pasar por"]],["Vivir: elegir, comprender, habitar la vida",["habitar","elegir","comprender","disfrutar"]],["Da ejemplos propios",["por ejemplo","ejemplo","cuando yo","en mi"]]]],
+["7",0,"¿Amar es sentir o decidir? Argumenta e incluye al menos tres características del amor.","Amar implica emociones, pero no se reduce a ellas. La emoción es corporal y variable; el amor es una acción libre del espíritu, estable y permanente, que surge ante la presencia de algo bueno (nadie ama lo que no conoce). Por eso es más decisión que sentimiento. Sus características: identificación (reconozco al otro como un igual), donación (busco su bien), reciprocidad (correspondencia), compromiso (lealtad y fidelidad) y sacrificio (disposición a actos heroicos).",[["Implica emociones pero no se reduce a ellas",["emocion","no se reduce","sentir"]],["Es libre / decisión / estable",["decision","decidir","libre","estable","permanente"]],["Nadie ama lo que no conoce",["conoce","bien"]],["Nombra características (identificación, donación, reciprocidad, compromiso, sacrificio)",["identificacion","donacion","reciprocidad","compromiso","sacrificio"]]]],
+["8",9,"Compara la lógica del uso y la lógica del reconocimiento y relaciónalas con los tres tipos de amor.","La lógica del uso (utilitarismo y hedonismo) trata al otro como medio o herramienta, crea vínculos desechables y puede operar sin mala intención, simplemente sin ver al otro como persona. Corresponde al amor por utilidad (lo quiero por el beneficio) y por deleite (por el placer que me da). La lógica del reconocimiento valora al otro por quién es, permanece ante el esfuerzo y exige una decisión activa de descentrarme: es el amor de amistad, que quiere el bien del otro en sí mismo.",[["Uso: el otro como medio o herramienta",["medio","herramienta","uso"]],["Uso: vínculos desechables",["desechable","descarta"]],["Reconocimiento: valor intrínseco / por quien es",["reconocimiento","quien es","intrinseco"]],["Reconocimiento: permanencia y descentramiento",["permanencia","descentra","esfuerzo"]],["Tipos de amor: utilidad, deleite, amistad",["utilidad","deleite","amistad"]]]],
+["9",9,"¿Estar solo es lo mismo que estar aislado? Compara la soledad de Milo J y la de Hirayama.","No. La soledad de aislamiento me cierra: me desconecto de mí, siento un vacío, me refugio para evitar el dolor (\"mi confort es la soledad\", Milo J) y me empobrece. La soledad fecunda me encuentra: escucho lo que siento y pienso, encuentro sentido en lo cotidiano y disfruto mi compañía, como Hirayama en Perfect Days; me enriquece, aunque no signifique estar siempre bien. Hoy la existencia reactiva, por la sobreestimulación, dificulta entrar en la propia interioridad.",[["Soledad de aislamiento: me cierra / vacío / evitar dolor",["aislamiento","aislado","cierra","vacio","evitar"]],["Soledad fecunda: me encuentra / me enriquece",["fecunda","encuentra","enriquece"]],["Milo J como aislamiento",["milo"]],["Hirayama como soledad fecunda",["hirayama","perfect"]],["Existencia reactiva / sobreestimulación",["reactiva","sobreestimul","estimul"]]]],
+["10",10,"Explica los dos tipos de dolor y las tres maneras de relacionarse con él. ¿Cuál es la más sana y por qué?","El dolor no tiene explicación filosófica (es un misterio) y está unido al amor. Hay dolor de la fragilidad, que surge de nuestra condición vulnerable (pérdida, enfermedad, muerte, límites, frustración), y dolor causado por el mal del otro, que viene de decisiones libres de otros (abandono, traición, injusticia, abuso, violencia). Podemos negarlo (\"no pasó nada\"), instalarnos (\"esto me define\") o integrarlo (\"esto me pasó\"). Integrar es lo más sano: lo elaboro, le doy un lugar y aprendo, como Riley cuando deja aparecer la tristeza.",[["Dolor de la fragilidad",["fragilidad","vulnerab"]],["Dolor causado por el mal del otro",["mal del otro","otra persona","traicion","abandono"]],["Negar",["negar","niego"]],["Instalarse",["instala"]],["Integrar como lo más sano",["integrar","integro","lugar","elabor"]]]],
+["11",7,"¿Qué buscamos cuando compramos algo que no necesitamos? Explica el principio de la clase y la virtud de la templanza.","Detrás de una compra puede haber necesidad, pero también comodidad, placer, reconocimiento, pertenencia, ansiedad, aburrimiento o identidad. Como Rebeca, a veces compramos para calmar emociones y luego el bienestar no es proporcional al costo. El principio es que las cosas deben estar al servicio de la persona (las uso, disfruto y comparto sin que definan mi valor) y no la persona al servicio de las cosas (dependo, necesito tenerlas, me definen). La templanza modera la inclinación al placer de corto plazo y lleva a un consumo con sentido y más libertad.",[["Motivaciones: placer, reconocimiento, pertenencia, ansiedad, identidad...",["placer","reconocimiento","pertenencia","ansiedad","aburrimiento","identidad"]],["Las cosas al servicio de la persona",["servicio"]],["Riesgo: las cosas me definen / dependo",["definen","depend"]],["Templanza: moderar el placer de corto plazo",["templanza","moder","corto plazo"]]]],
+["13",7,"Define la libertad y explica sus cuatro características con el caso de Rubin \"Huracán\" Carter.","La libertad es la capacidad de la razón y la voluntad de elegir entre muchos bienes y ejecutar acciones deliberadas. No es espontaneidad ni se reduce a elegir el mal, que nos esclaviza. Es autodeterminación (al elegir me elijo a mí mismo), responsabilidad (mis actos tienen consecuencias), renuncia (me comprometo con lo elegido dejando otras opciones) y situada (tiene límites). Carter, preso injustamente, siguió siendo libre: luchó por su inocencia, eligió estudiar y escribir en vez de distraerse, y lo hizo dentro de los límites de la cárcel.",[["Definición: razón y voluntad que eligen entre bienes",["razon","voluntad","elegir"]],["Autodeterminación",["autodetermin"]],["Responsabilidad",["responsab","consecuencia"]],["Renuncia",["renuncia"]],["Situada",["situada","limit","circunstancia"]],["Aplica a Rubin Carter",["carter","huracan","carcel"]]]],
+["13",8,"¿Qué diferencia hay entre libertad aparente y libertad auténtica? Da un ejemplo.","La libertad aparente parece libertad pero me condiciona: hago lo que quiero, reacciono, sigo el impulso, busco lo fácil y soy irresponsable. La auténtica me hace más persona: elijo lo que considero bueno, me detengo, tomo distancia, oriento mi voluntad y soy responsable. Poder decidir es necesario pero no suficiente; la libertad implica una capacidad interior de orientarse. Ejemplo: quedarme horas en redes por impulso vs decidir apagar el celular para estudiar.",[["Aparente: impulso, reacciono, hago lo que quiero",["impulso","reacciono","lo que quiero","facil"]],["Auténtica: me detengo, tomo distancia, elijo lo bueno",["detengo","distancia","bueno","orient"]],["Capacidad interior de orientarse",["interior","orientar"]],["Ejemplo",["ejemplo","cuando"]]]],
+["15",6,"¿Qué diferencia hay entre fracasar y aprender de lo que nos pasa? Relaciónalo con la Semana 10.","Ante el error puedo negar (evito mirarlo: \"soy así\", busco culpables), instalarme (\"soy un fracaso\", me quedo en la culpa) o aprender (\"esto me puede enseñar algo\": asumo y me transformo). Fracasar es quedarse en las dos primeras; aprender es convertir el error en la ocasión de ser mi mejor versión. Es la misma estructura que ante el dolor en S10 (negar, instalarse, integrar): lo sano es darle un lugar sin que me defina, desde una libertad situada.",[["Negar: busco culpables / soy así",["negar","culpable","soy asi"]],["Instalarme: soy un fracaso / me quedo en la culpa",["instala","fracaso","culpa"]],["Aprender: asumo / me transforma",["aprend","asum","transform","oportunidad"]],["Relación con S10 (negar, instalarse, integrar)",["dolor","integrar","semana 10"]]]]
+];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const $=id=>document.getElementById(id);
+let mode="sel",week="all",deck=[],i=0,res={},wrong=new Set();
+const KEY="antro-fund-v1";
+let best={};
+try{best=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){best={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const tag=(w,s)=>{const m=W[w];return `<div class="tag"><span class="wk">${m[0]}</span><span>${m[1]}${s?` · diapositiva ${s}`:""}</span><a href="${m[2]}" target="_blank" rel="noopener">Abrir PPT</a></div>`};
+function tabs(){
+  const keys=Object.keys(W).sort((a,b)=>a-b);
+  const pool=mode==="sel"?MC:DV;
+  const html=[`<button data-w="all" aria-pressed="${week==="all"}">Todas (${pool.length})</button>`].concat(keys.filter(k=>pool.some(q=>q[0]===k)).map(k=>`<button data-w="${k}" aria-pressed="${week===k}">${W[k][0]}</button>`));
+  if(mode==="sel")html.push(`<button data-w="wrong" aria-pressed="${week==="wrong"}" ${wrong.size?"":"disabled"}>Repasar falladas (${wrong.size})</button>`);
+  $("tabs").innerHTML=html.join("");
+}
+function start(){
+  const pool=(mode==="sel"?MC:DV).map((q,n)=>({q,n}));
+  deck=shuffle(pool.filter(o=>week==="all"||(week==="wrong"?wrong.has(o.n):o.q[0]===week)));
+  i=0;res={};tabs();show();
+}
+function bar(){
+  const done=Object.keys(res).length,ok=Object.values(res).filter(Boolean).length;
+  const pct=deck.length?Math.round(done/deck.length*100):0;
+  $("bar").innerHTML=`<span>Pregunta <b>${Math.min(i+1,deck.length)}</b> de <b>${deck.length}</b></span>${mode==="sel"?`<span>Correctas: <b>${ok}</b>/${done}</span>`:""}<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>`;
+}
+function show(){
+  bar();
+  if(!deck.length){$("card").innerHTML=`<p>No hay preguntas en este filtro.</p>`;return}
+  if(i>=deck.length){return finish()}
+  const {q,n}=deck[i];
+  if(mode==="sel"){
+    const order=shuffle([0,1,2,3]);
+    $("card").innerHTML=tag(q[0],q[1])+`<p class="q">${q[2]}</p><div class="opts">${order.map((o,k)=>`<button class="opt" data-o="${o}"><span class="l">${"ABCD"[k]}</span><span>${q[3][o]}</span></button>`).join("")}</div><div id="fb"></div>`+nav(false);
+  }else{
+    $("card").innerHTML=tag(q[0],q[1])+`<p class="q">${q[2]}</p><label for="ans" class="tag">Escribe tu respuesta (luego compárala con la respuesta modelo)</label><textarea id="ans" placeholder="Desarrolla tu respuesta aquí..."></textarea><div class="nav"><button class="btn" id="check">Revisar mi respuesta</button></div><div id="fb"></div>`+nav(true);
+  }
+}
+function nav(dev){return `<div class="nav"><button class="btn ghost" id="prev" ${i?"":"disabled"}>Anterior</button><span class="grow"></span><button class="btn" id="next" ${dev||res[i]!==undefined?"":"disabled"}>${i===deck.length-1?"Ver resultado":"Siguiente"}</button></div>`}
+function pick(btn){
+  const {q,n}=deck[i],o=+btn.dataset.o,good=o===q[4];
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===q[4])b.classList.add("ok");else if(b===btn)b.classList.add("bad")});
+  res[i]=good;if(good)wrong.delete(n);else wrong.add(n);
+  const note=!good&&q[6]&&q[6][o]?`<p><b>Tu respuesta:</b> ${q[6][o]}</p>`:"";
+  $("fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><h3>${good?"¡Correcto!":"Incorrecto"}</h3>${note}<p><b>${good?"Por qué":"Respuesta correcta"}:</b> ${good?"":q[3][q[4]]+". "}${q[5]}</p><p>Repasa en <b>${W[q[0]][0]}</b>${q[1]?`, diapositiva ${q[1]}`:""}: <a href="${W[q[0]][2]}" target="_blank" rel="noopener">abrir PPT en Canva</a>.</p></div>`;
+  $("next").disabled=false;bar();tabs();
+}
+function check(){
+  const {q}=deck[i],t=norm($("ans").value);
+  if(t.trim().length<15){$("fb").innerHTML=`<div class="fb bad"><h3>Escribe un poco más</h3><p>Intenta desarrollar al menos dos o tres ideas antes de revisar.</p></div>`;return}
+  const hits=q[4].map(p=>p[1].some(k=>t.includes(norm(k))));
+  const n=hits.filter(Boolean).length,tot=hits.length;
+  const msg=n===tot?"¡Muy completa! Tocaste todos los conceptos clave.":n>=tot/2?"Vas bien. Agrega los conceptos que te faltan.":"Te faltan varios conceptos clave. Revisa la respuesta modelo y la PPT.";
+  $("fb").innerHTML=`<div class="fb ${n>=tot/2?"ok":"bad"}"><h3>${n} de ${tot} conceptos clave</h3><p>${msg}</p></div><ul class="pts">${q[4].map((p,k)=>`<li class="${hits[k]?"hit":"miss"}"><span class="m">${hits[k]?"✓":"✗"}</span><span>${p[0]}</span></li>`).join("")}</ul><div class="model"><h3>Respuesta modelo</h3><p>${q[3]}</p><p>Repasa en <b>${W[q[0]][0]}</b>${q[1]?`, diapositiva ${q[1]}`:""}: <a href="${W[q[0]][2]}" target="_blank" rel="noopener">abrir PPT en Canva</a>.</p></div><p class="note">La revisión busca palabras clave: si explicaste una idea con otras palabras, puede no detectarla. Compárala con la respuesta modelo.</p>`;
+  res[i]=n/tot;bar();
+}
+function finish(){
+  const vals=Object.entries(res);
+  if(mode==="sel"){
+    const ok=vals.filter(v=>v[1]).length,tot=deck.length,pct=tot?Math.round(ok/tot*100):0;
+    const by={};deck.forEach((d,k)=>{const w=d.q[0];by[w]=by[w]||[0,0];by[w][1]++;if(res[k])by[w][0]++});
+    best[week]=Math.max(best[week]||0,pct);save();
+    $("card").innerHTML=`<div class="end"><p class="q">Resultado</p><p class="big">${ok}/${tot}</p><p>${pct>=80?"¡Excelente! Estás listo para el examen.":pct>=60?"Bien, pero repasa las semanas con más errores.":"Sigue practicando: revisa las PPT de las semanas con errores."}</p><p class="note">Tu mejor puntaje en este filtro: ${best[week]}%</p><div class="wk-res">${Object.keys(by).sort((a,b)=>a-b).map(w=>`<div><span>${W[w][0]} · ${W[w][1]}</span><b>${by[w][0]}/${by[w][1]}</b></div>`).join("")}</div><div class="nav"><button class="btn" id="again">Otra vuelta</button>${wrong.size?`<button class="btn ghost" id="redo">Repasar falladas (${wrong.size})</button>`:""}</div></div>`;
+  }else{
+    $("card").innerHTML=`<div class="end"><p class="q">¡Terminaste las preguntas de desarrollo!</p><p>Vuelve a intentarlo sin mirar la respuesta modelo, o practica la selección simple.</p><div class="nav"><button class="btn" id="again">Otra vuelta</button></div></div>`;
+  }
+  bar();
+}
+function setMode(m){mode=m;week="all";$("m-sel").setAttribute("aria-pressed",m==="sel");$("m-dev").setAttribute("aria-pressed",m==="dev");start()}
+$("m-sel").onclick=()=>setMode("sel");
+$("m-dev").onclick=()=>setMode("dev");
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;week=b.dataset.w;start()};
+$("card").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("opt"))return pick(b);
+  if(b.id==="next"){i++;show();window.scrollTo({top:0,behavior:"smooth"})}
+  else if(b.id==="prev"){i--;show()}
+  else if(b.id==="check")check();
+  else if(b.id==="again")start();
+  else if(b.id==="redo"){week="wrong";start()}
+};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(mode==="sel"&&/^[1-4a-d]$/i.test(e.key)){const k="abcd1234".indexOf(e.key.toLowerCase())%4;const opts=document.querySelectorAll(".opt:not(:disabled)");if(opts[k])pick(opts[k])}else if(e.key==="ArrowRight"&&$("next")&&!$("next").disabled){i++;show()}});
+start();
+}
+</script>
+</body>
+</html>
